@@ -103,32 +103,19 @@ function saveStudent(){
   if(!name){alert('اكتب اسم الطالب أولاً');return;}
   var id=$('editId').value;
   var data={id:id||String(Date.now()),name:name,cls:$('stClass').value.trim(),parent:$('stParent').value.trim(),phone:$('stPhone').value.replace(/\D/g,''),group:$('stGroup').value.trim()};
-  if(id){
-    db.students=db.students.map(function(s){if(s.id===id){return data;}return s;});
-  }else{
-    db.students.push(data);
-  }
-  hideStudentForm();
-  save();
+  if(id){db.students=db.students.map(function(s){if(s.id===id){return data;}return s;});}else{db.students.push(data);}
+  hideStudentForm();save();
 }
 function renderStudents(){
   var q=$('studentSearch').value.toLowerCase();
   var arr=db.students.filter(function(s){return (s.name+s.group+s.cls).toLowerCase().includes(q);});
-  if(arr.length){
-    $('studentsRows').innerHTML=arr.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.cls)+'</td><td>'+esc(s.group)+'</td><td>'+esc(s.parent)+'</td><td>'+esc(s.phone)+'</td><td><div class="actions"><button class="small" onclick="showStudentForm(student(\''+s.id+'\'))">تعديل</button><button class="small danger" onclick="delStudent(\''+s.id+'\')">حذف</button></div></td></tr>';}).join('');
-  }else{
-    $('studentsRows').innerHTML='<tr><td colspan="6" class="empty">لا يوجد طلاب بعد.</td></tr>';
-  }
+  if(arr.length){$('studentsRows').innerHTML=arr.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.cls)+'</td><td>'+esc(s.group)+'</td><td>'+esc(s.parent)+'</td><td>'+esc(s.phone)+'</td><td><div class="actions"><button class="small" onclick="showStudentForm(student(\''+s.id+'\'))">تعديل</button><button class="small danger" onclick="delStudent(\''+s.id+'\')">حذف</button></div></td></tr>';}).join('');}else{$('studentsRows').innerHTML='<tr><td colspan="6" class="empty">لا يوجد طلاب بعد.</td></tr>';}
 }
 function delStudent(id){if(confirm('حذف الطالب وكل سجلاته؟')){db.students=db.students.filter(function(s){return s.id!==id;});db.grades=db.grades.filter(function(x){return x.sid!==id;});db.payments=db.payments.filter(function(x){return x.sid!==id;});Object.values(db.attendance).forEach(function(day){delete day[id];});save();}}
 function renderAttendance(){
   var date=$('attDate').value||today();
   var day=db.attendance[date]||{};
-  if(db.students.length){
-    $('attendanceRows').innerHTML=db.students.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.group)+'</td><td>'+(day[s.id]||'غير مسجل')+'</td><td><div class="actions"><button class="small" onclick="mark(\''+s.id+'\',\'حاضر\')">حاضر</button><button class="small danger" onclick="mark(\''+s.id+'\',\'غائب\')">غائب</button></div></td></tr>';}).join('');
-  }else{
-    $('attendanceRows').innerHTML='<tr><td colspan="4" class="empty">أضف الطلاب أولاً.</td></tr>';
-  }
+  if(db.students.length){$('attendanceRows').innerHTML=db.students.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.group)+'</td><td>'+(day[s.id]||'غير مسجل')+'</td><td><div class="actions"><button class="small" onclick="mark(\''+s.id+'\',\'حاضر\')">حاضر</button><button class="small danger" onclick="mark(\''+s.id+'\',\'غائب\')">غائب</button></div></td></tr>';}).join('');}else{$('attendanceRows').innerHTML='<tr><td colspan="4" class="empty">أضف الطلاب أولاً.</td></tr>';}
 }
 function mark(id,status){var d=$('attDate').value||today();if(!db.attendance[d]){db.attendance[d]={};}db.attendance[d][id]=status;save();}
 $('attDate').onchange=renderAttendance;
@@ -148,11 +135,7 @@ function addGrade(){
   $('gradeScore').value='';$('gradeLabel').value='';save();
 }
 function renderGrades(){
-  if(db.grades.length){
-    $('gradesRows').innerHTML=db.grades.map(function(g){return '<tr><td>'+esc(student(g.sid)?student(g.sid).name:'طالب محذوف')+'</td><td>'+esc(g.type)+'</td><td>'+esc(g.label)+'</td><td>'+g.score+' / '+g.max+'</td><td>'+g.date+'</td><td><button class="small danger" onclick="delRecord(\'grades\','+g.id+')">حذف</button></td></tr>';}).join('');
-  }else{
-    $('gradesRows').innerHTML='<tr><td colspan="6" class="empty">لا توجد درجات مسجلة.</td></tr>';
-  }
+  if(db.grades.length){$('gradesRows').innerHTML=db.grades.map(function(g){return '<tr><td>'+esc(student(g.sid)?student(g.sid).name:'طالب محذوف')+'</td><td>'+esc(g.type)+'</td><td>'+esc(g.label)+'</td><td>'+g.score+' / '+g.max+'</td><td>'+g.date+'</td><td><button class="small danger" onclick="delRecord(\'grades\','+g.id+')">حذف</button></td></tr>';}).join('');}else{$('gradesRows').innerHTML='<tr><td colspan="6" class="empty">لا توجد درجات مسجلة.</td></tr>';}
 }
 function addPayment(){
   var sid=$('payStudent').value;
@@ -162,11 +145,7 @@ function addPayment(){
   $('payAmount').value='';$('payNote').value='';$('payDue').value='';save();
 }
 function renderPayments(){
-  if(db.payments.length){
-    $('paymentsRows').innerHTML=db.payments.map(function(p){return '<tr><td>'+esc(student(p.sid)?student(p.sid).name:'طالب محذوف')+'</td><td>'+p.amount+' ج</td><td>'+(p.due||'—')+'</td><td>'+(p.due?Math.max(0,p.due-p.amount)+' ج':'—')+'</td><td>'+esc(p.note)+'</td><td>'+p.date+'</td><td><button class="small danger" onclick="delRecord(\'payments\','+p.id+')">حذف</button></td></tr>';}).join('');
-  }else{
-    $('paymentsRows').innerHTML='<tr><td colspan="7" class="empty">لا توجد مدفوعات.</td></tr>';
-  }
+  if(db.payments.length){$('paymentsRows').innerHTML=db.payments.map(function(p){return '<tr><td>'+esc(student(p.sid)?student(p.sid).name:'طالب محذوف')+'</td><td>'+p.amount+' ج</td><td>'+(p.due||'—')+'</td><td>'+(p.due?Math.max(0,p.due-p.amount)+' ج':'—')+'</td><td>'+esc(p.note)+'</td><td>'+p.date+'</td><td><button class="small danger" onclick="delRecord(\'payments\','+p.id+')">حذف</button></td></tr>';}).join('');}else{$('paymentsRows').innerHTML='<tr><td colspan="7" class="empty">لا توجد مدفوعات.</td></tr>';}
 }
 function delRecord(type,id){if(confirm('تأكيد الحذف؟')){db[type]=db[type].filter(function(x){return x.id!==id;});save();}}
 function renderStats(){
@@ -187,7 +166,11 @@ function renderReport(){
   var phone=s.phone||'';
   if(phone.startsWith('0')){phone='20'+phone.slice(1);}
   var gradesHtml=grades.length?grades.map(function(g){return esc(g.type+' - '+g.label+': '+g.score+'/'+g.max);}).join('<br>'):'لا توجد درجات مسجلة';
-  $('reportContent').innerHTML='<p><b>الطالب:</b> '+esc(s.name)+' | <b>ولي الأمر:</b> '+esc(s.parent)+'</p><p>الحضور: '+pres+' | الغياب: '+abs+' | المدفوع: '+paid+' جنيه</p><p><b>الدرجات:</b> '+gradesHtml+'</p><button class="primary" onclick="window.open(\'https://wa.me/'+esc(phone)+'?text=\'+encodeURIComponent(msg),\'_blank\')">مراسلة ولي الأمر عبر واتساب</button><p class="muted">يفتح واتساب برسالة جاهزة؛ راجعها قبل الإرسال.</p>';
+  var waLink='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
+  var btnHtml='';
+  if(!s.phone){btnHtml='<p class="muted">اكتب رقم واتساب ولي الأمر في بيانات الطالب عشان الزرار يشتغل.</p>';}
+  else{btnHtml='<a href="'+waLink+'" target="_blank" style="display:inline-block;background:#d6b45b;color:#17130a;padding:11px 16px;border-radius:9px;font-weight:bold;text-decoration:none;">مراسلة ولي الأمر عبر واتساب</a>';}
+  $('reportContent').innerHTML='<p><b>الطالب:</b> '+esc(s.name)+' | <b>ولي الأمر:</b> '+esc(s.parent)+'</p><p>الحضور: '+pres+' | الغياب: '+abs+' | المدفوع: '+paid+' جنيه</p><p><b>الدرجات:</b> '+gradesHtml+'</p>'+btnHtml+'<p class="muted">يفتح واتساب برسالة جاهزة؛ راجعها قبل الإرسال. رقم: '+esc(phone)+'</p>';
 }
 refresh();
 </script>
