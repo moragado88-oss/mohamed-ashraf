@@ -8,9 +8,9 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f2e8;font-family:Tahoma,Arial,sans-serif}
 header{padding:22px 5%;background:linear-gradient(120deg,#111,#282116);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{margin:0;color:var(--gold2);font-size:24px}header p{margin:7px 0 0;color:#c7c0b1;font-size:13px}
-/* --- مكان الصورة الجديد --- */
-.teacher-box{display:flex;align-items:center;gap:14px}
-.teacher-box img{width:85px;height:85px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#333}
+/* --- صورة المستر كبيرة --- */
+.teacher-box{display:flex;align-items:center;gap:16px}
+.teacher-box img{width:140px;height:140px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);background:#333}
 .teacher-box .change-btn{font-size:12px;padding:7px 10px}
 .wrap{max-width:1200px;margin:auto;padding:22px 16px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
 .stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:var(--gold2);margin-top:9px}
@@ -21,18 +21,16 @@ label{font-size:13px;color:#d7cba9}.gridform{display:grid;grid-template-columns:
 table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;border-bottom:1px solid #38332c;text-align:right;font-size:13px}th{color:var(--gold2);background:#211e19} .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
 .muted{color:var(--muted);font-size:12px}.empty{padding:24px;text-align:center;color:var(--muted)}
 .actions{display:flex;gap:6px;flex-wrap:wrap}.notice{background:#242016;border:1px solid #66552e;color:#e6d7ad;padding:12px;border-radius:10px;font-size:13px;line-height:1.7;margin-bottom:14px}
-@media(max-width:600px){header{padding:18px 16px}h1{font-size:20px}.wrap{padding:15px 10px}button{padding:9px 11px}.teacher-box img{width:65px;height:65px}}
+@media(max-width:600px){header{padding:18px 16px}h1{font-size:20px}.wrap{padding:15px 10px}button{padding:9px 11px}.teacher-box img{width:110px;height:110px}}
 </style>
 </head>
 <body>
 <header>
   <div class="teacher-box">
-    <!-- 👇 هنا مكان الصورة: غير اسم الملف هنا لو صورتك اسمها حاجة تانية -->
-    <img id="teacherImg" src="teacher.jpg" alt="مستر محمد أشرف" onerror="this.src='https://via.placeholder.com/85?text=صورة'">
+    <img id="teacherImg" src="teacher.jpg" alt="مستر محمد أشرف" onerror="this.src='https://via.placeholder.com/140?text=صورة'">
     <div>
       <h1>مستر محمد أشرف</h1>
       <p>منصة متابعة طلاب مادة التاريخ</p>
-      <!-- زرار تغيير الصورة من الجهاز -->
       <input type="file" id="teacherFile" accept="image/*" style="display:none" onchange="changeTeacherImg(event)">
       <button class="small change-btn" onclick="document.getElementById('teacherFile').click()">تغيير الصورة</button>
     </div>
@@ -96,8 +94,6 @@ const KEY='mohamed_ashraf_history_platform_v1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"students":[],"attendance":{},"grades":[],"payments":[]}');
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
 $('attDate').value=today();
-
-// --- كود الصورة ---
 let savedImg = localStorage.getItem('teacherImg');
 if(savedImg) $('teacherImg').src = savedImg;
 function changeTeacherImg(e){
@@ -110,7 +106,6 @@ function changeTeacherImg(e){
   };
   reader.readAsDataURL(file);
 }
-
 function save(){localStorage.setItem(KEY,JSON.stringify(db));refresh()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function student(id){return db.students.find(s=>s.id===id)}
@@ -118,7 +113,7 @@ function refresh(){renderStudents();renderAttendance();renderGrades();renderPaym
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
 function showStudentForm(s=null){$('studentForm').style.display='block';$('editId').value=s?.id||'';$('stName').value=s?.name||'';$('stClass').value=s?.cls||'';$('stParent').value=s?.parent||'';$('stPhone').value=s?.phone||'';$('stGroup').value=s?.group||''}
 function hideStudentForm(){$('studentForm').style.display='none'}
-function saveStudent(){let name=$('stName').value.trim();if(!name)return alert('اكتب اسم الطالب أولاً');let id=$('editId').value;let data={id:id||String(Date.now()),name,cls:$('stClass').value.trim(),parent:$('stParent').value.trim(),phone:$('stPhone').value.replace(/\D/g,''),group:$('stGroup').value.trim()};if(id)db.students=db.students.map(s=>s.id===id?data:s);else db.students.push(data);hideStudentForm();save()}
+function saveStudent(){let name=$('stName').value.trim();if(!name)return alert('اكتب اسم الطالب أولاً');let id=$('editId').value;let data={id:id||String(Date.now()),name,cls:$('stClass').value.trim(),parent:$('stParent').value.trim(),phone:$('stPhone').value.replace(/\D/g,''),group:$('stGroup').value.trim()};if(id){db.students=db.students.map(s=>s.id===id?data:s)}else{db.students.push(data)}hideStudentForm();save()}
 function renderStudents(){let q=$('studentSearch').value.toLowerCase();let arr=db.students.filter(s=>(s.name+s.group+s.cls).toLowerCase().includes(q));$('studentsRows').innerHTML=arr.length?arr.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${esc(s.group)}</td><td>${esc(s.parent)}</td><td>${esc(s.phone)}</td><td><div class="actions"><button class="small" onclick="showStudentForm(student('${s.id}'))">تعديل</button><button class="small danger" onclick="delStudent('${s.id}')">حذف</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">لا يوجد طلاب بعد.</td></tr>'}
 function delStudent(id){if(confirm('حذف الطالب وكل سجلاته؟')){db.students=db.students.filter(s=>s.id!==id);db.grades=db.grades.filter(x=>x.sid!==id);db.payments=db.payments.filter(x=>x.sid!==id);Object.values(db.attendance).forEach(day=>delete day[id]);save()}}
 function renderAttendance(){let date=$('attDate').value||today(),day=db.attendance[date]||{};$('attendanceRows').innerHTML=db.students.length?db.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.group)}</td><td>${day[s.id]||'غير مسجل'}</td><td><div class="actions"><button class="small" onclick="mark('${s.id}','حاضر')">حاضر</button><button class="small danger" onclick="mark('${s.id}','غائب')">غائب</button></div></td></tr>`).join(''):'<tr><td colspan="4" class="empty">أضف الطلاب أولاً.</td></tr>'}
