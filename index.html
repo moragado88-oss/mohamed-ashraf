@@ -1,189 +1,137 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070810">
-<title>MARO STORE — Social Growth Studio</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة مستر محمد أشرف | التاريخ</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
-:root{--bg:#070810;--surface:#0d101b;--surface2:#121727;--stroke:rgba(255,255,255,.085);--white:#f5f6ff;--muted:#8e96ad;--violet:#9a76ff;--blue:#54c8ff;--mint:#66e0c0;--gold:#d7bd83}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Cairo,Arial,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 12% 10%,#4d2d9c2b,transparent 33%),radial-gradient(ellipse at 90% 35%,#126e8430,transparent 32%),radial-gradient(ellipse at 55% 100%,#39215d24,transparent 36%)}
-body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.14;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
-a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.container{width:min(1240px,calc(100% - 42px));margin:auto}
-.topline{height:3px;background:linear-gradient(90deg,transparent,#8b6cff,#51d5db,#d7bd83,transparent);background-size:200% 100%;animation:shine 6s linear infinite}@keyframes shine{to{background-position:200% 0}}
-header{position:sticky;top:0;z-index:30;background:#080a13c9;backdrop-filter:blur(22px);border-bottom:1px solid var(--stroke)}
-.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',Cairo,sans-serif;font-size:21px;font-weight:700;letter-spacing:1.2px}.brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#b69cff,#6052c8 55%,#45d3ce);color:#080912;font-size:22px;font-weight:900;box-shadow:0 0 28px #8c6aff50}.brand em{font-style:normal;color:#b9a5ff}.nav-mid{display:flex;gap:28px;color:#a2a9bc;font-size:12px}.nav-mid a:hover{color:white}.nav-right{display:flex;align-items:center;gap:10px}.status{font-size:10px;color:#a6f1d9;display:flex;align-items:center;gap:7px}.status i{width:6px;height:6px;background:#54d8ad;border-radius:50%;box-shadow:0 0 10px #54d8ad}.contact-btn{border:1px solid #a68aff55;background:#9b7aff14;color:#e4dbff;border-radius:10px;padding:9px 16px;font-size:11px;font-weight:800}
-.hero{min-height:520px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:62px 0 50px;position:relative}.hero-copy{position:relative;z-index:2}.overline{display:inline-flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid #a18aff44;border-radius:99px;background:#8d70ff12;color:#c8baff;font-size:10px;letter-spacing:.6px}.overline span{width:6px;height:6px;background:#77e3c7;border-radius:50%;box-shadow:0 0 12px #77e3c7}
-h1{font-size:clamp(42px,6vw,76px);line-height:1.12;letter-spacing:-2px;margin:22px 0 18px;font-weight:900}.shine-text{background:linear-gradient(105deg,#fff 0%,#bba8ff 36%,#6ddbd4 75%,#fff 100%);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:textshine 8s ease infinite}@keyframes textshine{50%{background-position:100% 0}}
-.hero-copy p{max-width:550px;color:#969eb4;font-size:14px;line-height:2.1;margin:0}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn-main{border:0;border-radius:12px;padding:13px 22px;color:#090a13;font-weight:900;background:linear-gradient(110deg,#c1adff,#68d9d4);box-shadow:0 10px 36px #8d79ff32;transition:.25s}.btn-main:hover{transform:translateY(-3px);box-shadow:0 15px 40px #8d79ff55}.btn-ghost{border:1px solid var(--stroke);background:#ffffff06;color:#dce1ef;border-radius:12px;padding:13px 20px;font-weight:700}
-.hero-visual{height:390px;position:relative;display:grid;place-items:center}.halo{position:absolute;width:320px;height:320px;border-radius:50%;border:1px solid #a88bff2c;box-shadow:0 0 70px #7f60e51a,inset 0 0 70px #7f60e510;animation:pulse 5s ease-in-out infinite}.halo:before,.halo:after{content:"";position:absolute;border:1px solid #66d8d544;border-radius:50%;inset:28px;transform:rotateX(68deg) rotate(-28deg)}.halo:after{inset:-20px;transform:rotateX(68deg) rotate(35deg);border-color:#b79bff2b}@keyframes pulse{50%{transform:scale(1.05);opacity:.7}}
-.orb{position:relative;width:210px;height:210px;border-radius:42px;transform:rotate(-12deg);background:linear-gradient(145deg,#2b2451,#141b31 55%,#102b36);border:1px solid #c1aaff55;box-shadow:0 35px 90px #0009,0 0 75px #8c6aff38,inset 0 1px #ffffff35;display:grid;place-items:center;animation:float 6s ease-in-out infinite}.orb:before{content:"";position:absolute;inset:10px;border:1px solid #ffffff17;border-radius:34px}.orb strong{font-family:'Space Grotesk',sans-serif;font-size:88px;letter-spacing:-9px;color:#fff;text-shadow:0 0 40px #a88affb0;transform:rotate(12deg)}@keyframes float{50%{transform:translateY(-13px) rotate(-8deg)}}
-.float-card{position:absolute;border:1px solid #ffffff20;background:linear-gradient(145deg,#171b2bcf,#0d1220e8);backdrop-filter:blur(15px);border-radius:14px;padding:12px 15px;box-shadow:0 20px 50px #0007;animation:float 6s ease-in-out infinite}.float-card b{display:block;font-size:12px}.float-card small{color:#9099b0;font-size:9px}.fc1{top:54px;right:0}.fc2{bottom:48px;left:0;animation-delay:-2s}.fc3{top:24px;left:20px;animation-delay:-4s}.mini-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6ee0bf;margin-left:6px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);padding:20px 0;margin:0 0 68px}.metric{text-align:center;border-left:1px solid var(--stroke)}.metric:last-child{border:0}.metric b{font-family:'Space Grotesk',sans-serif;font-size:22px;display:block;color:#e8e4ff}.metric span{font-size:10px;color:var(--muted)}
-.section-title{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.kicker{font-size:10px;color:#ad9aff;letter-spacing:1.8px;text-transform:uppercase;font-family:'Space Grotesk',sans-serif}.section-title h2{font-size:29px;margin:5px 0 0;font-weight:900}.section-title p{color:var(--muted);font-size:11px;margin:0}
-.catalog{padding-bottom:80px}.catalog-shell{display:grid;grid-template-columns:245px 1fr;gap:22px;align-items:start}.platform-panel{position:sticky;top:100px;border:1px solid var(--stroke);border-radius:19px;background:linear-gradient(150deg,#121727e8,#0b0e18f2);padding:15px;overflow:hidden}.panel-label{font-size:10px;color:#727d96;padding:3px 9px 12px;letter-spacing:1px}.platform-list{display:grid;gap:7px}.platform{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#aab2c7;text-align:right;transition:.22s}.platform:hover{background:#ffffff08;color:#fff}.platform.active{background:linear-gradient(100deg,#9475ff22,#54d4d41a);border-color:#a38aff4b;color:#fff;box-shadow:inset -2px 0 #a58aff}.platform img{width:23px;height:23px;object-fit:contain;filter:drop-shadow(0 0 8px #ffffff18)}.platform span{font-size:12px;font-weight:800;flex:1}.platform small{font-size:9px;color:#77829b}.platform .arrow{font-size:15px;color:#9d8bda}.panel-foot{margin-top:15px;padding:13px 10px 4px;border-top:1px solid var(--stroke);font-size:9px;line-height:1.8;color:#79839a}
-.catalog-main{min-width:0}.catalog-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px;padding:4px 2px}.active-info{display:flex;align-items:center;gap:12px}.active-logo{width:46px;height:46px;border:1px solid var(--stroke);border-radius:14px;background:#ffffff08;display:grid;place-items:center}.active-logo img{width:25px;height:25px;object-fit:contain}.active-info h3{font-size:17px;margin:0}.active-info p{font-size:10px;color:var(--muted);margin:1px 0 0}.searchbox{position:relative}.searchbox input{width:220px;border:1px solid var(--stroke);border-radius:11px;background:#111624;color:white;padding:10px 35px 10px 12px;font-size:11px;outline:none}.searchbox input:focus{border-color:#9b7aff}.searchbox span{position:absolute;right:12px;top:8px;color:#8893ab}
-.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.service{position:relative;isolation:isolate;overflow:hidden;min-height:188px;border-radius:17px;border:1px solid var(--stroke);background:linear-gradient(145deg,#131827,#0c101a);padding:18px;transition:transform .3s,border-color .3s,box-shadow .3s;animation:appear .55s both}.service:before{content:"";position:absolute;z-index:-1;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#9775ff22,transparent 70%);top:-100px;left:-60px;transition:.4s}.service:after{content:"";position:absolute;right:0;top:18px;bottom:18px;width:2px;background:linear-gradient(transparent,#9d82ff,#59d9d2,transparent);opacity:0;transition:.3s}.service:hover{transform:translateY(-5px);border-color:#a38aff65;box-shadow:0 20px 50px #0007,0 0 35px #8163db14}.service:hover:before{transform:scale(1.7)}.service:hover:after{opacity:1}.service-top{display:flex;justify-content:space-between;align-items:flex-start}.service-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#a58bff25,#4cd3d01a);border:1px solid #a58bff24;display:grid;place-items:center;color:#c5b6ff;font-size:17px}.service-tag{font-size:9px;color:#9eabc2;border:1px solid var(--stroke);padding:4px 8px;border-radius:99px}.service h4{font-size:14px;margin:13px 0 4px}.service p{font-size:10px;line-height:1.9;color:#8f9ab1;margin:0;min-height:38px}.service-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--stroke);padding-top:12px;margin-top:13px}.price{font-size:11px;font-weight:800;color:#d6caff}.price small{display:block;font-size:9px;color:#737e95;font-weight:500}.order{border:1px solid #a58aff55;border-radius:9px;padding:7px 12px;background:#9c7aff17;color:#d8ceff;font-size:10px;font-weight:800;transition:.2s}.order:hover{background:#a58aff;color:#0a0b14}.empty{grid-column:1/-1;border:1px dashed #ffffff20;border-radius:15px;padding:38px;text-align:center;color:#929bb0;font-size:12px}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:0 0 70px}.benefit{border:1px solid var(--stroke);border-radius:15px;padding:18px;background:#ffffff04;display:flex;align-items:center;gap:13px}.benefit-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#c2b3ff;background:#9475ff1c;font-size:16px}.benefit b{display:block;font-size:11px}.benefit span{display:block;color:var(--muted);font-size:9px;margin-top:3px}
-footer{border-top:1px solid var(--stroke);padding:25px 0;color:#7f899f;font-size:10px}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer strong{font-family:'Space Grotesk',sans-serif;color:#d5cbff;letter-spacing:1px}
-.modal-bg{position:fixed;inset:0;background:#03040bdc;backdrop-filter:blur(12px);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.modal-bg.show{display:flex}.modal{width:min(440px,100%);border:1px solid #a68aff4a;border-radius:20px;background:linear-gradient(145deg,#171c2b,#0c101a);padding:22px;box-shadow:0 30px 100px #000c,0 0 45px #9877ff1a}.modal-head{display:flex;align-items:center;justify-content:space-between}.modal h3{font-size:18px;margin:0}.close{border:1px solid var(--stroke);background:#ffffff08;color:#fff;width:32px;height:32px;border-radius:9px;font-size:18px}.modal-desc{font-size:11px;color:#929bb0;line-height:1.8}.payment-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;margin:14px 0 16px;border:1px solid #58d8bd55;border-radius:14px;background:linear-gradient(110deg,#35c9a414,#9b7aff12)}.payment-box small{display:block;color:#8fa2ad;font-size:9px;margin-bottom:4px}.payment-box strong{display:block;color:#8df0d2;font-size:17px;letter-spacing:1px;direction:ltr}.copy-cash{border:1px solid #58d8bd66;border-radius:9px;padding:8px 11px;background:#43d6b51a;color:#a6f5df;font-size:10px;font-weight:800}.field{display:block;margin:12px 0}.field span{display:block;font-size:10px;color:#c2c9d9;margin-bottom:6px}.field input{width:100%;padding:12px;background:#080c15;border:1px solid var(--stroke);border-radius:11px;color:white;outline:none;font-size:12px;transition:.2s}.field input:focus{border-color:#9c7aff;box-shadow:0 0 0 3px #9c7aff18}.send{width:100%;margin-top:8px}.fine{font-size:9px;color:#8c96ac;line-height:1.9}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-@media(max-width:900px){.hero{grid-template-columns:1fr .8fr;gap:10px}.catalog-shell{grid-template-columns:205px 1fr}.services{grid-template-columns:1fr}.hero-visual{transform:scale(.85)}}
-@media(max-width:680px){.container{width:calc(100% - 26px)}.nav{height:67px}.nav-mid,.status{display:none}.brand{font-size:18px}.brand-icon{width:37px;height:37px}.hero{display:block;padding:52px 0 35px;min-height:0}.hero h1{font-size:48px}.hero-copy p{font-size:12px}.hero-visual{height:245px;margin-top:15px;transform:scale(.78)}.metrics{margin-bottom:48px;padding:15px 0}.metric b{font-size:18px}.metric span{font-size:9px}.section-title h2{font-size:23px}.section-title p{display:none}.catalog-shell{grid-template-columns:1fr;gap:14px}.platform-panel{position:relative;top:auto;padding:12px}.panel-label{padding-bottom:9px}.platform-list{display:flex;overflow-x:auto;gap:7px;padding-bottom:2px;scrollbar-width:none}.platform{width:auto;min-width:max-content;padding:9px 11px}.platform .arrow,.platform small{display:none}.panel-foot{display:none}.catalog-head{align-items:flex-start;flex-wrap:wrap}.searchbox,.searchbox input{width:100%}.searchbox{order:2}.services{grid-template-columns:1fr}.service{min-height:0}.service p{min-height:0}.benefits{grid-template-columns:1fr;padding-bottom:45px}.footer{justify-content:center;text-align:center}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+:root{--bg:#0c0c0e;--panel:#171719;--panel2:#202023;--gold:#d6b45b;--gold2:#f0d88e;--muted:#aaa;--line:#39332a;--green:#70c49a;--red:#e17b7b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f2e8;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px 5%;background:linear-gradient(120deg,#111,#282116);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;color:var(--gold2);font-size:24px}header p{margin:7px 0 0;color:#c7c0b1;font-size:13px}
+/* --- مكان الصورة الجديد --- */
+.teacher-box{display:flex;align-items:center;gap:14px}
+.teacher-box img{width:85px;height:85px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#333}
+.teacher-box .change-btn{font-size:12px;padding:7px 10px}
+.wrap{max-width:1200px;margin:auto;padding:22px 16px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:var(--gold2);margin-top:9px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button,.btn{background:#29251d;border:1px solid #6f5b30;color:var(--gold2);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:bold}button.active,button.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}button.danger{color:#ffaaaa;border-color:#784444;background:#2a1919}button.small{padding:6px 9px;font-size:12px}
+section{display:none}section.active{display:block}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:19px;color:var(--gold2);margin:0 0 12px}
+input,select,textarea{width:100%;padding:11px;background:#101012;border:1px solid #48413a;border-radius:8px;color:#fff;font:inherit;margin:5px 0 12px}
+label{font-size:13px;color:#d7cba9}.gridform{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;border-bottom:1px solid #38332c;text-align:right;font-size:13px}th{color:var(--gold2);background:#211e19} .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.muted{color:var(--muted);font-size:12px}.empty{padding:24px;text-align:center;color:var(--muted)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.notice{background:#242016;border:1px solid #66552e;color:#e6d7ad;padding:12px;border-radius:10px;font-size:13px;line-height:1.7;margin-bottom:14px}
+@media(max-width:600px){header{padding:18px 16px}h1{font-size:20px}.wrap{padding:15px 10px}button{padding:9px 11px}.teacher-box img{width:65px;height:65px}}
 </style>
 </head>
 <body>
-<div class="topline"></div>
-<header><div class="container nav">
- <a class="brand" href="#"><span class="brand-icon">M</span><span>MARO <em>STORE</em></span></a>
- <nav class="nav-mid"><a href="#home">الرئيسية</a><a href="#catalog">الخدمات</a><a href="#advantages">ليه مارو؟</a></nav>
- <div class="nav-right"><span class="status"><i></i> متاح لاستقبال الطلبات</span><a class="contact-btn" href="#catalog">اكتشف الخدمات ↗</a></div>
-</div></header>
-<main>
-<section class="container hero" id="home">
- <div class="hero-copy">
-  <div class="overline"><span></span> THE SOCIAL GROWTH EXPERIENCE</div>
-  <h1>حضورك الرقمي<br><span class="shine-text">يستحق الأفضل.</span></h1>
-  <p>كل أدوات الانتشار والتفاعل اللي محتاجها، منظمة في تجربة واحدة. اختار منصتك، اكتشف خدماتها، وابدأ خطوتك الجاية مع MARO STORE.</p>
-  <div class="hero-actions"><button class="btn-main" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">استكشف الخدمات <span>↙</span></button><a class="btn-ghost" href="#advantages">اكتشف التجربة</a></div>
- </div>
- <div class="hero-visual" aria-hidden="true">
-  <div class="halo"></div><div class="orb"><strong>M.</strong></div>
-  <div class="float-card fc1"><b><i class="mini-dot"></i> تجربة منظمة</b><small>كل منصة في مكانها</small></div>
-  <div class="float-card fc2"><b>✦ خدمات متنوعة</b><small>اختيارات متعددة لحسابك</small></div>
-  <div class="float-card fc3"><b>MARO / 01</b><small>Social growth studio</small></div>
- </div>
-</section>
-<section class="container metrics reveal">
- <div class="metric"><b>07+</b><span>منصات مختلفة</span></div><div class="metric"><b>40+</b><span>خدمة وعرض متنوع</span></div><div class="metric"><b>24/7</b><span>تصفح وطلب الخدمات</span></div>
-</section>
-<section class="container catalog" id="catalog">
- <div class="section-title reveal"><div><div class="kicker">THE SERVICE CATALOG</div><h2>اختار عالمك.</h2></div><p>منصة واحدة. كل الخدمات اللي بتدور عليها.</p></div>
- <div class="catalog-shell">
-  <aside class="platform-panel reveal"><div class="panel-label">PLATFORMS / المنصات</div><div class="platform-list" id="platformList"></div><div class="panel-foot">اختار المنصة من القائمة علشان تشوف الخدمات المتاحة ليها.</div></aside>
-  <div class="catalog-main">
-   <div class="catalog-head reveal">
-    <div class="active-info"><div class="active-logo"><img id="activeLogo" src="https://cdn.simpleicons.org/tiktok/ffffff" alt=""></div><div><h3 id="activeName">TikTok</h3><p id="activeCount">الخدمات المتاحة على المنصة</p></div></div>
-    <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="دور على الخدمة اللي محتاجها..."></label>
-   </div>
-   <div class="services" id="serviceGrid"></div>
+<header>
+  <div class="teacher-box">
+    <!-- 👇 هنا مكان الصورة: غير اسم الملف هنا لو صورتك اسمها حاجة تانية -->
+    <img id="teacherImg" src="teacher.jpg" alt="مستر محمد أشرف" onerror="this.src='https://via.placeholder.com/85?text=صورة'">
+    <div>
+      <h1>مستر محمد أشرف</h1>
+      <p>منصة متابعة طلاب مادة التاريخ</p>
+      <!-- زرار تغيير الصورة من الجهاز -->
+      <input type="file" id="teacherFile" accept="image/*" style="display:none" onchange="changeTeacherImg(event)">
+      <button class="small change-btn" onclick="document.getElementById('teacherFile').click()">تغيير الصورة</button>
+    </div>
   </div>
- </div>
+  <div class="muted">لوحة إدارة محلية • أسود وذهبي</div>
+</header>
+<div class="wrap">
+<div class="notice">هذه نسخة تعمل على هذا الجهاز فقط وتحفظ البيانات داخل المتصفح. لا تمسح بيانات المتصفح أو تستخدم وضع التصفح الخفي حتى لا تفقد السجلات. لا توجد مزامنة تلقائية بين الأجهزة.</div>
+<div class="stats">
+<div class="stat"><small>إجمالي الطلاب</small><strong id="sStudents">0</strong></div>
+<div class="stat"><small>حضور اليوم</small><strong id="sPresent">0</strong></div>
+<div class="stat"><small>غياب اليوم</small><strong id="sAbsent">0</strong></div>
+<div class="stat"><small>إجمالي المدفوعات</small><strong id="sPaid">0 ج</strong></div>
+</div>
+<nav>
+<button class="active" data-tab="students">الطلاب</button><button data-tab="attendance">الحضور والغياب</button><button data-tab="grades">الدرجات والامتحانات</button><button data-tab="payments">المدفوعات</button><button data-tab="reports">التقارير</button>
+</nav>
+<section id="students" class="active">
+<div class="head"><h2>إدارة الطلاب</h2><button class="primary" onclick="showStudentForm()">+ إضافة طالب</button></div>
+<div id="studentForm" class="card" style="display:none;margin-bottom:14px"><h2>بيانات الطالب</h2><input type="hidden" id="editId">
+<div class="gridform">
+<div><label>اسم الطالب</label><input id="stName" placeholder="اسم الطالب"></div>
+<div><label>المرحلة والصف الدراسي</label><select id="stClass">
+<option value="">اختر الصف الدراسي</option>
+<optgroup label="المرحلة الابتدائية">
+<option>أولى ابتدائي</option><option>تانية ابتدائي</option><option>تالتة ابتدائي</option><option>رابعة ابتدائي</option><option>خامسة ابتدائي</option><option>سادسة ابتدائي</option>
+</optgroup>
+<optgroup label="المرحلة الإعدادية">
+<option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option>
+</optgroup>
+<optgroup label="المرحلة الثانوية">
+<option>أولى ثانوي</option><option>تانية ثانوي</option><option>تالتة ثانوي</option>
+</optgroup></select></div>
+<div><label>اسم ولي الأمر</label><input id="stParent" placeholder="اسم ولي الأمر"></div>
+<div><label>رقم واتساب ولي الأمر</label><input id="stPhone" placeholder="مثال: 2010xxxxxxxx"></div>
+<div><label>المجموعة</label><select id="stGroup">
+<option value="">اختر المجموعة</option>
+<option>العاشر</option><option>الرضوان</option><option>زيدان سند</option><option>الشادر</option><option>القنطرة</option>
+</select></div>
+</div><div class="actions"><button class="primary" onclick="saveStudent()">حفظ الطالب</button><button onclick="hideStudentForm()">إلغاء</button></div></div>
+<input id="studentSearch" placeholder="ابحث باسم الطالب أو المجموعة..." oninput="renderStudents()">
+<div class="tablewrap"><table><thead><tr><th>الطالب</th><th>الصف</th><th>المجموعة</th><th>ولي الأمر</th><th>واتساب</th><th>إجراءات</th></tr></thead><tbody id="studentsRows"></tbody></table></div>
 </section>
-<section class="container benefits" id="advantages">
- <div class="benefit reveal"><div class="benefit-icon">✧</div><div><b>واجهة سهلة وواضحة</b><span>كل خدمة متقسمة حسب منصتها</span></div></div>
- <div class="benefit reveal"><div class="benefit-icon">◈</div><div><b>اختيار أسرع</b><span>ابحث وحدد طلبك في خطوات بسيطة</span></div></div>
- <div class="benefit reveal"><div class="benefit-icon">↗</div><div><b>طلب مباشر</b><span>إرسال تفاصيل طلبك عبر واتساب</span></div></div>
+<section id="attendance">
+<div class="head"><h2>تسجيل الحضور والغياب</h2><input type="date" id="attDate" style="max-width:190px"></div>
+<div class="tablewrap"><table><thead><tr><th>الطالب</th><th>المجموعة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
 </section>
-</main>
-<footer><div class="container footer"><span>© 2026 <strong>MARO STORE</strong> — All rights reserved.</span><span>Built for your digital presence.</span></div></footer>
-
-<div class="modal-bg" id="modal">
- <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-head"><h3 id="modalTitle">تفاصيل الطلب</h3><button class="close" id="close" aria-label="إغلاق">×</button></div>
-  <p class="modal-desc" id="chosenService">كمّل بياناتك وبيانات التحويل، وبعدها اضغط إرسال الطلب.</p>
-  <div class="payment-box">
-   <div><small>رقم الكاش / التحويل — MARO STORE</small><strong id="cashNumber">01030980823</strong></div>
-   <button class="copy-cash" id="copyCash" type="button">نسخ الرقم</button>
-  </div>
-  <label class="field"><span>اسمك</span><input id="clientName" autocomplete="name" placeholder="اكتب اسمك بالكامل"></label>
-  <label class="field"><span>رابط الحساب / المنشور</span><input id="targetLink" placeholder="https://..." dir="ltr"></label>
-  <label class="field"><span>الكمية المطلوبة</span><input id="amount" type="number" min="1" placeholder="مثال: 1000"></label>
-  <label class="field"><span>رقم التحويل / مرجع العملية</span><input id="transferRef" placeholder="اكتب رقم العملية بعد التحويل" dir="ltr"></label>
-  <button class="btn-main send" id="send">إرسال كل التفاصيل على واتساب ↗</button>
-  <p class="fine">حوّل على رقم الكاش الموضّح بالأعلى، واكتب رقم العملية. عند الضغط هتتفتح رسالة واتساب جاهزة بكل بيانات الطلب والتحويل.</p>
- </div>
+<section id="grades">
+<h2>الدرجات والامتحانات</h2><div class="card">
+<div class="gridform"><div><label>الطالب</label><select id="gradeStudent"></select></div><div><label>نوع التقييم</label><select id="gradeType"><option>درجة الشيت</option><option>امتحان شهري</option><option>امتحان أسبوعي</option></select></div><div><label>اسم / شهر الامتحان</label><input id="gradeLabel" placeholder="مثال: امتحان شهر ديسمبر"></div><div><label>الدرجة</label><input id="gradeScore" type="number" min="0" placeholder="الدرجة التي حصل عليها"></div><div><label>من</label><input id="gradeMax" type="number" min="1" value="100"></div></div><button class="primary" onclick="addGrade()">حفظ الدرجة</button></div>
+<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>الطالب</th><th>التقييم</th><th>الاسم</th><th>الدرجة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="gradesRows"></tbody></table></div>
+</section>
+<section id="payments">
+<h2>المدفوعات</h2><div class="card"><div class="gridform"><div><label>الطالب</label><select id="payStudent"></select></div><div><label>المبلغ المدفوع (جنيه)</label><input id="payAmount" type="number" min="0" placeholder="المبلغ"></div><div><label>البيان</label><input id="payNote" placeholder="اشتراك شهر..."></div><div><label>إجمالي المطلوب (اختياري)</label><input id="payDue" type="number" min="0" placeholder="إجمالي الاشتراك"></div></div><button class="primary" onclick="addPayment()">تسجيل الدفعة</button></div>
+<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>الطالب</th><th>المدفوع</th><th>المطلوب</th><th>المتبقي</th><th>البيان</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="paymentsRows"></tbody></table></div>
+</section>
+<section id="reports"><h2>تقارير ومراسلة ولي الأمر</h2><div class="card"><label>اختر الطالب</label><select id="reportStudent" onchange="renderReport()"></select><div id="reportContent" class="muted">اختر طالبًا لعرض ملخصه.</div></div></section>
 </div>
 <script>
-const WHATSAPP_NUMBER="201030980823"; // رقم واتساب مارو ستور - عدّله عند الحاجة
-const logo=(slug,color)=>`https://cdn.simpleicons.org/${slug}/${color}`;
-const platforms=[
- {id:"facebook",name:"Facebook",slug:"facebook",color:"1877F2",items:[
-  ["1000 متابع فيسبوك أجانب ثابت","متابعون أجانب ثابتون حسب وصف الخدمة","متابعين","60 جنيه"],
-  ["1000 عضو جروب فيسبوك أجانب","زيادة أعضاء الجروب","أعضاء","50 جنيه"],
-  ["1000 رياكت فيسبوك","تفاعلات على منشورات فيسبوك","ريأكت","50 جنيه"],
-  ["1000 تفاعل قصص فيسبوك","تفاعلات على قصص فيسبوك","تفاعلات","35 جنيه"],
-  ["1000 مشاركة منشور فيسبوك","مشاركات للمنشورات","مشاركات","45 جنيه"],
-  ["1000 مشاهدة ريلز فيسبوك","مشاهدات لمقاطع Reels","مشاهدات","20 جنيه"]
- ]},
- {id:"tiktok",name:"TikTok",slug:"tiktok",color:"ffffff",items:[
-  ["1000 متابع تيك توك مصري","متابعون من مصر","متابعين","260 جنيه"],
-  ["1000 متابع تيك توك أجانب","متابعون أجانب","متابعين","125 جنيه"],
-  ["1000 لايك تيك توك مصري ثابت","لايكات مصرية ثابتة بدون نقص حسب وصف الخدمة","لايكات","75 جنيه"],
-  ["1000 لايك تيك توك أجانب","ضمان 90 يوم حسب وصف الخدمة","لايكات","35 جنيه"],
-  ["1000 لايك تيك توك وهمي أجانب","بدون ضمان","لايكات","20 جنيه"],
-  ["1000 مشاهدة تيك توك حقيقي","مشاهدات حقيقية بدون نقص حسب وصف الخدمة","مشاهدات","9 جنيه"],
-  ["1000 مشاهدة تيك توك فيك","بدون ضمان","مشاهدات","3 جنيه"],
-  ["1000 شير تيك توك","مشاركات للفيديوهات","شير","5 جنيه"],
-  ["1000 سيف تيك توك","حفظ للفيديوهات","حفظ","5 جنيه"],
-  ["100 تعليق تيك توك مصري","التعليقات حسب النص الذي يحدده العميل","تعليقات","35 جنيه / 100"],
-  ["1000 نقطة معركة لايف تيك توك","نقاط معارك البث المباشر","لايف","35 جنيه"]
- ]},
- {id:"telegram",name:"Telegram",slug:"telegram",color:"26A5E4",items:[
-  ["1000 عضو تليجرام","زيادة أعضاء القناة أو المجموعة","أعضاء","50 جنيه"],
-  ["1000 تفاعل تليجرام","تفاعلات على المنشورات","تفاعلات","15 جنيه"]
- ]},
- {id:"instagram",name:"Instagram",slug:"instagram",color:"E4405F",items:[
-  ["1000 متابع إنستا أجانب","ثابت بدون نقص حسب وصف الخدمة","متابعين","80 جنيه"],
-  ["1000 لايك إنستا","لايكات ثابتة حسب وصف الخدمة","لايكات","45 جنيه"],
-  ["1000 ريبوست إنستا","إعادة نشر ثابتة حسب وصف الخدمة","ريبوست","45 جنيه"],
-  ["1000 مشاهدة إنستا","مشاهدات للمحتوى","مشاهدات","8 جنيه"],
-  ["1000 مشاركة إنستا","مشاركات للمحتوى","مشاركات","8 جنيه"],
-  ["1000 حفظ إنستا","حفظ للمنشورات","حفظ","8 جنيه"]
- ]},
- {id:"youtube",name:"YouTube",slug:"youtube",color:"FF0033",items:[
-  ["1000 مشترك يوتيوب فيك أجانب","بدون ضمان","مشتركين","25 جنيه"],
-  ["1000 لايك يوتيوب","ضمان مدى الحياة حسب وصف الخدمة","لايكات","55 جنيه"],
-  ["1000 مشاهدة يوتيوب إعلانات ممولة","ضمان مدى الحياة حسب وصف الخدمة","مشاهدات","35 جنيه"]
- ]},
- {id:"kwai",name:"Kwai",slug:"kwai",color:"FF6A00",items:[
-  ["1000 متابع كواي","زيادة متابعين الحساب","متابعين","80 جنيه"],
-  ["1000 لايك كواي","إعجابات على المحتوى","لايكات","35 جنيه"],
-  ["1000 مشاهدة كواي","مشاهدات للمحتوى","مشاهدات","25 جنيه"]
- ]},
- {id:"x",name:"X / Twitter",slug:"x",color:"ffffff",items:[
-  ["1000 متابع تويتر","زيادة متابعين الحساب","متابعين","80 جنيه"],
-  ["1000 مشاهدة تويتر","مشاهدات للمحتوى","مشاهدات","12 جنيه"],
-  ["1000 ريبوست تويتر","إعادة نشر للمحتوى","ريبوست","55 جنيه"]
- ]},
- {id:"whatsapp",name:"WhatsApp",slug:"whatsapp",color:"25D366",items:[
-  ["1000 عضو قناة واتساب","بدون ضمان","أعضاء","45 جنيه"],
-  ["ردود فعل واتساب","تفاعلات على محتوى القناة","تفاعلات","15 جنيه"],
-  ["1000 تصويت قناة واتساب","تصويتات القناة","تصويت","80 جنيه"]
- ]},
- {id:"digital",name:"اشتراكات رقمية",slug:"openai",color:"ffffff",items:[
-  ["اشتراك ChatGPT","اشتراك شهري","اشتراكات","250 جنيه / شهريًا"],
-  ["اشتراك CapCut","مدة الاشتراك 7 أيام","اشتراكات","80 جنيه / 7 أيام"],
-  ["اشتراك Canva","مدة الاشتراك 3 سنوات حسب العرض","اشتراكات","55 جنيه / 3 سنين"]
- ]},
- {id:"games",name:"شحن الألعاب",slug:"googleplay",color:"9BE15D",items:[
-  ["شحن Free Fire","حدد الباقة المطلوبة عند إرسال الطلب","شحن ألعاب","السعر حسب الباقة"],
-  ["شحن PUBG Mobile","حدد الباقة المطلوبة عند إرسال الطلب","شحن ألعاب","السعر حسب الباقة"]
- ]}
-]
-let activeId="tiktok",selected=null;
-const $=id=>document.getElementById(id);
-function renderPlatforms(){
- $("platformList").innerHTML=platforms.map(p=>`<button class="platform ${p.id===activeId?"active":""}" data-id="${p.id}"><img src="${logo(p.slug,p.color)}" alt=""><span>${p.name}</span><small>${p.items.length}</small><b class="arrow">‹</b></button>`).join("");
- document.querySelectorAll(".platform").forEach(b=>b.addEventListener("click",()=>{activeId=b.dataset.id;$("search").value="";renderPlatforms();renderServices();}));
+const KEY='mohamed_ashraf_history_platform_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"students":[],"attendance":{},"grades":[],"payments":[]}');
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+$('attDate').value=today();
+
+// --- كود الصورة ---
+let savedImg = localStorage.getItem('teacherImg');
+if(savedImg) $('teacherImg').src = savedImg;
+function changeTeacherImg(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  let reader = new FileReader();
+  reader.onload = function(ev){
+    $('teacherImg').src = ev.target.result;
+    localStorage.setItem('teacherImg', ev.target.result);
+  };
+  reader.readAsDataURL(file);
 }
-const symbols=["↗","✧","◉","⌁","♡","✦"];
-function renderServices(){
- const p=platforms.find(x=>x.id===activeId),term=$("search").value.trim().toLowerCase();
- $("activeLogo").src=logo(p.slug,p.color);$("activeName").textContent=p.name;$("activeCount").textContent=`${p.items.length} خدمات متاحة — اختار الخدمة المناسبة`;
- const list=p.items.filter(s=>(s.join(" ")).toLowerCase().includes(term));
- $("serviceGrid").innerHTML=list.length?list.map((s,i)=>`<article class="service" style="animation-delay:${i*55}ms"><div class="service-top"><div class="service-icon">${symbols[i%symbols.length]}</div><span class="service-tag">${s[2]}</span></div><h4>${s[0]}</h4><p>${s[1]}. اختار الخدمة وأرسل تفاصيل طلبك بسهولة.</p><div class="service-bottom"><div class="price">${s[3]||"يُحدد لاحقًا"}<small>السعر للخدمة الموضحة</small></div><button class="order" data-index="${i}">اطلب الخدمة ↗</button></div></article>`).join(""):`<div class="empty">مش لاقيين خدمة بالاسم ده — جرّب كلمة تانية.</div>`;
- $("serviceGrid").querySelectorAll(".order").forEach(b=>b.addEventListener("click",()=>{selected={platform:p.name,service:list[+b.dataset.index][0]};$("chosenService").textContent=`${selected.platform} / ${selected.service}`;$("modal").classList.add("show")}));
-}
-$("search").addEventListener("input",renderServices);
-function closeModal(){$("modal").classList.remove("show")}
-$("close").addEventListener("click",closeModal);$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
-$("copyCash").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("01030980823");$("copyCash").textContent="تم النسخ ✓";setTimeout(()=>$("copyCash").textContent="نسخ الرقم",1600)}catch(e){alert("رقم الكاش: 01030980823")}});
-$("send").addEventListener("click",()=>{if(!selected)return;let name=$("clientName").value.trim(),link=$("targetLink").value.trim(),qty=$("amount").value.trim(),ref=$("transferRef").value.trim();if(!name||!link||!qty||!ref){alert("من فضلك اكتب اسمك والرابط والكمية ورقم التحويل.");return}let msg=`طلب جديد من MARO STORE\\nالاسم: ${name}\\nالمنصة: ${selected.platform}\\nالخدمة: ${selected.service}\\nالرابط: ${link}\\nالكمية: ${qty}\\nرقم التحويل / مرجع العملية: ${ref}\\nرقم الكاش للتحويل: 01030980823`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank")});
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-renderPlatforms();renderServices();
+
+function save(){localStorage.setItem(KEY,JSON.stringify(db));refresh()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function student(id){return db.students.find(s=>s.id===id)}
+function refresh(){renderStudents();renderAttendance();renderGrades();renderPayments();fillSelects();renderStats();renderReport()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+function showStudentForm(s=null){$('studentForm').style.display='block';$('editId').value=s?.id||'';$('stName').value=s?.name||'';$('stClass').value=s?.cls||'';$('stParent').value=s?.parent||'';$('stPhone').value=s?.phone||'';$('stGroup').value=s?.group||''}
+function hideStudentForm(){$('studentForm').style.display='none'}
+function saveStudent(){let name=$('stName').value.trim();if(!name)return alert('اكتب اسم الطالب أولاً');let id=$('editId').value;let data={id:id||String(Date.now()),name,cls:$('stClass').value.trim(),parent:$('stParent').value.trim(),phone:$('stPhone').value.replace(/\D/g,''),group:$('stGroup').value.trim()};if(id)db.students=db.students.map(s=>s.id===id?data:s);else db.students.push(data);hideStudentForm();save()}
+function renderStudents(){let q=$('studentSearch').value.toLowerCase();let arr=db.students.filter(s=>(s.name+s.group+s.cls).toLowerCase().includes(q));$('studentsRows').innerHTML=arr.length?arr.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${esc(s.group)}</td><td>${esc(s.parent)}</td><td>${esc(s.phone)}</td><td><div class="actions"><button class="small" onclick="showStudentForm(student('${s.id}'))">تعديل</button><button class="small danger" onclick="delStudent('${s.id}')">حذف</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">لا يوجد طلاب بعد.</td></tr>'}
+function delStudent(id){if(confirm('حذف الطالب وكل سجلاته؟')){db.students=db.students.filter(s=>s.id!==id);db.grades=db.grades.filter(x=>x.sid!==id);db.payments=db.payments.filter(x=>x.sid!==id);Object.values(db.attendance).forEach(day=>delete day[id]);save()}}
+function renderAttendance(){let date=$('attDate').value||today(),day=db.attendance[date]||{};$('attendanceRows').innerHTML=db.students.length?db.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.group)}</td><td>${day[s.id]||'غير مسجل'}</td><td><div class="actions"><button class="small" onclick="mark('${s.id}','حاضر')">حاضر</button><button class="small danger" onclick="mark('${s.id}','غائب')">غائب</button></div></td></tr>`).join(''):'<tr><td colspan="4" class="empty">أضف الطلاب أولاً.</td></tr>'}
+function mark(id,status){let d=$('attDate').value||today();db.attendance[d]??={};db.attendance[d][id]=status;save()}
+$('attDate').onchange=renderAttendance;
+function fillSelects(){['gradeStudent','payStudent','reportStudent'].forEach(id=>{let old=$(id).value;$(id).innerHTML=db.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');if(student(old))$(id).value=old})}
+function addGrade(){let sid=$('gradeStudent').value,score=Number($('gradeScore').value),max=Number($('gradeMax').value);if(!sid||!$('gradeScore').value||max<=0||score<0||score>max)return alert('راجع الطالب والدرجة والدرجة النهائية');db.grades.unshift({id:Date.now(),sid,type:$('gradeType').value,label:$('gradeLabel').value,score,max,date:today()});$('gradeScore').value='';$('gradeLabel').value='';save()}
+function renderGrades(){$('gradesRows').innerHTML=db.grades.length?db.grades.map(g=>`<tr><td>${esc(student(g.sid)?.name||'طالب محذوف')}</td><td>${esc(g.type)}</td><td>${esc(g.label)}</td><td>${g.score} / ${g.max}</td><td>${g.date}</td><td><button class="small danger" onclick="delRecord('grades',${g.id})">حذف</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">لا توجد درجات مسجلة.</td></tr>'}
+function addPayment(){let sid=$('payStudent').value,amount=Number($('payAmount').value);if(!sid||!$('payAmount').value||amount<=0)return alert('اختر الطالب واكتب مبلغاً صحيحاً');db.payments.unshift({id:Date.now(),sid,amount,due:Number($('payDue').value)||0,note:$('payNote').value,date:today()});$('payAmount').value='';$('payNote').value='';$('payDue').value='';save()}
+function renderPayments(){$('paymentsRows').innerHTML=db.payments.length?db.payments.map(p=>`<tr><td>${esc(student(p.sid)?.name||'طالب محذوف')}</td><td>${p.amount} ج</td><td>${p.due||'—'}</td><td>${p.due?Math.max(0,p.due-p.amount)+' ج':'—'}</td><td>${esc(p.note)}</td><td>${p.date}</td><td><button class="small danger" onclick="delRecord('payments',${p.id})">حذف</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">لا توجد مدفوعات.</td></tr>'}
+function delRecord(type,id){if(confirm('تأكيد الحذف؟')){db[type]=db[type].filter(x=>x.id!==id);save()}}
+function renderStats(){let day=db.attendance[today()]||{};$('sStudents').textContent=db.students.length;$('sPresent').textContent=Object.values(day).filter(x=>x==='حاضر').length;$('sAbsent').textContent=Object.values(day).filter(x=>x==='غائب').length;$('sPaid').textContent=db.payments.reduce((a,p)=>a+p.amount,0)+' ج'}
+function renderReport(){let s=student($('reportStudent').value);if(!s){$('reportContent').innerHTML='اختر طالبًا لعرض ملخصه.';return}let grades=db.grades.filter(g=>g.sid===s.id),paid=db.payments.filter(p=>p.sid===s.id).reduce((a,p)=>a+p.amount,0),abs=Object.values(db.attendance).filter(d=>d[s.id]==='غائب').length,pres=Object.values(db.attendance).filter(d=>d[s.id]==='حاضر').length;let msg=`السلام عليكم، نحيطكم علماً بمتابعة الطالب ${s.name}. الحضور: ${pres}، الغياب: ${abs}، إجمالي المدفوع: ${paid} جنيه. الدرجات: ${grades.map(g=>g.type+' '+g.label+': '+g.score+'/'+g.max).join('؛ ')||'لا توجد درجات مسجلة'}.`;let phone=s.phone||'';if(phone.startsWith('0'))phone='20'+phone.slice(1);$('reportContent').innerHTML=`<p><b>الطالب:</b> ${esc(s.name)} | <b>ولي الأمر:</b> ${esc(s.parent)}</p><p>الحضور: ${pres} | الغياب: ${abs} | المدفوع: ${paid} جنيه</p><p><b>الدرجات:</b> ${grades.length?grades.map(g=>esc(g.type+' – '+g.label+': '+g.score+'/'+g.max)).join('<br>'):'لا توجد درجات مسجلة'}</p><button class="primary" onclick="window.open('https://wa.me/${esc(phone)}?text='+encodeURIComponent(${JSON.stringify(msg)}),'_blank')">مراسلة ولي الأمر عبر واتساب</button><p class="muted">يفتح واتساب برسالة جاهزة؛ راجعها قبل الإرسال.</p>`}
+refresh();
 </script>
 </body></html>
