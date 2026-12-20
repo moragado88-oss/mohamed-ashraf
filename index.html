@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة مستر محمد أشرف | التاريخ</title>
 <style>
 :root{--bg:#0c0c0e;--panel:#171719;--gold:#d6b45b;--gold2:#f0d88e;--muted:#aaa;--line:#39332a}
@@ -34,13 +35,13 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;bor
 <body>
 <header>
 <div class="teacher-box">
-<img src="teacher.jpg" alt="مستر محمد أشرف">
+<img src="teacher.jpg" alt="مستر محمد أشرف" onerror="this.style.display='none'">
 <div><h1>مستر محمد أشرف</h1><p>منصة متابعة طلاب مادة التاريخ</p></div>
 </div>
 <div class="muted">لوحة إدارة محلية • أسود وذهبي</div>
 </header>
 <div class="wrap">
-<div class="notice">الترتيب: المجموعة &gt; الصف &gt; الطلاب</div>
+<div class="notice">الترتيب: المجموعة &gt; الصف &gt; الطلاب | مثال: العاشر &gt; تالتة ثانوي &gt; طلاب تالتة ثانوي</div>
 <div class="stats">
 <div class="stat"><small>إجمالي الطلاب</small><strong id="sStudents">0</strong></div>
 <div class="stat"><small>عدد المجموعات</small><strong id="sGroups">0</strong></div>
@@ -49,11 +50,16 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;bor
 <div class="stat"><small>إجمالي المدفوعات</small><strong id="sPaid">0 ج</strong></div>
 </div>
 <nav>
-<button class="active" data-tab="students">الطلاب</button><button data-tab="groups">المجموعات</button><button data-tab="attendance">الحضور والغياب</button><button data-tab="grades">الدرجات والامتحانات</button><button data-tab="payments">المدفوعات</button><button data-tab="reports">التقارير</button>
+<button type="button" class="active" data-tab="students">الطلاب</button>
+<button type="button" data-tab="groups">المجموعات</button>
+<button type="button" data-tab="attendance">الحضور والغياب</button>
+<button type="button" data-tab="grades">الدرجات والامتحانات</button>
+<button type="button" data-tab="payments">المدفوعات</button>
+<button type="button" data-tab="reports">التقارير</button>
 </nav>
 
 <section id="students" class="active">
-<div class="head"><h2>إدارة الطلاب</h2><button class="primary" onclick="showStudentForm(null)">+ إضافة طالب</button></div>
+<div class="head"><h2>إدارة الطلاب</h2><button type="button" class="primary" onclick="showStudentForm('')">+ إضافة طالب</button></div>
 <div id="studentForm" class="card" style="display:none;margin-bottom:14px"><h2>بيانات الطالب</h2><input type="hidden" id="editId">
 <div class="gridform">
 <div><label>اسم الطالب</label><input id="stName" placeholder="اسم الطالب"></div>
@@ -66,25 +72,25 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;bor
 <optgroup label="المرحلة الثانوية"><option>أولى ثانوي</option><option>تانية ثانوي</option><option>تالتة ثانوي</option></optgroup></select></div>
 <div><label>اسم ولي الأمر</label><input id="stParent" placeholder="اسم ولي الأمر"></div>
 <div><label>رقم واتساب ولي الأمر</label><input id="stPhone" placeholder="مثال: 2010xxxxxxxx"></div>
-</div><div class="actions"><button class="primary" onclick="saveStudent()">حفظ الطالب</button><button onclick="hideStudentForm()">إلغاء</button></div></div>
+</div><div class="actions"><button type="button" class="primary" onclick="saveStudent()">حفظ الطالب</button><button type="button" onclick="hideStudentForm()">إلغاء</button></div></div>
 <input id="studentSearch" placeholder="ابحث باسم الطالب أو المجموعة أو الصف..." oninput="renderStudents()">
 <div class="tablewrap"><table><thead><tr><th>الطالب</th><th>المجموعة</th><th>الصف</th><th>ولي الأمر</th><th>واتساب</th><th>إجراءات</th></tr></thead><tbody id="studentsRows"></tbody></table></div>
 </section>
 
 <section id="groups">
-<div class="head"><h2>المجموعات</h2><button class="primary" onclick="showGroupForm(null)">+ إضافة مجموعة</button></div>
+<div class="head"><h2>المجموعات</h2><button type="button" class="primary" onclick="showGroupForm('')">+ إضافة مجموعة</button></div>
 <div id="groupForm" class="card" style="display:none;margin-bottom:14px"><h2>بيانات المجموعة</h2><input type="hidden" id="editGroupId">
 <div class="gridform">
 <div><label>اسم المجموعة</label><input id="grName" placeholder="مثال: العاشر"></div>
 <div><label>اليوم / الموعد</label><input id="grTime" placeholder="مثال: السبت 4 عصراً"></div>
 <div><label>المكان</label><input id="grPlace" placeholder="مثال: سنتر الرضوان"></div>
 </div>
-<div class="actions"><button class="primary" onclick="saveGroup()">حفظ المجموعة</button><button onclick="hideGroupForm()">إلغاء</button></div></div>
+<div class="actions"><button type="button" class="primary" onclick="saveGroup()">حفظ المجموعة</button><button type="button" onclick="hideGroupForm()">إلغاء</button></div></div>
 <input id="groupSearch" placeholder="ابحث باسم المجموعة..." oninput="renderGroups()">
 <div id="groupsGrid" class="groupsGrid" style="margin:14px 0"></div>
 <div id="groupDetail" class="card" style="display:none">
 <div class="breadcrumb" id="groupBreadcrumb"></div>
-<div class="head"><h2 id="groupDetailTitle">الصفوف داخل المجموعة</h2><div class="actions"><button class="primary" onclick="showClassForm(null)">+ إضافة صف</button><button onclick="closeGroupDetail()">إغلاق</button></div></div>
+<div class="head"><h2 id="groupDetailTitle">الصفوف داخل المجموعة</h2><div class="actions"><button type="button" class="primary" onclick="showClassForm('')">+ إضافة صف</button><button type="button" onclick="closeGroupDetail()">إغلاق</button></div></div>
 <div id="classForm" class="card" style="display:none;margin-bottom:12px;background:#101012"><h2>بيانات الصف</h2><input type="hidden" id="editClassId">
 <div class="gridform">
 <div><label>اسم الصف</label><select id="clName">
@@ -96,10 +102,10 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;bor
 <div><label>اليوم / الموعد (اختياري)</label><input id="clTime" placeholder="مثال: السبت 4 عصراً"></div>
 <div><label>ملاحظة (اختياري)</label><input id="clNote" placeholder="مثال: مجموعة البنات"></div>
 </div>
-<div class="actions"><button class="primary" onclick="saveClass()">حفظ الصف</button><button onclick="hideClassForm()">إلغاء</button></div></div>
+<div class="actions"><button type="button" class="primary" onclick="saveClass()">حفظ الصف</button><button type="button" onclick="hideClassForm()">إلغاء</button></div></div>
 <div id="classesList"></div>
 <div id="classStudentsBox" style="display:none;margin-top:14px">
-<div class="head"><h2 id="classStudentsTitle">طلاب الصف</h2><div class="actions"><button class="primary" onclick="addStudentToCurrentClass()">+ إضافة طالب للصف ده</button><button onclick="closeClassStudents()">إغلاق</button></div></div>
+<div class="head"><h2 id="classStudentsTitle">طلاب الصف</h2><div class="actions"><button type="button" class="primary" onclick="addStudentToCurrentClass()">+ إضافة طالب للصف ده</button><button type="button" onclick="closeClassStudents()">إغلاق</button></div></div>
 <div class="tablewrap"><table><thead><tr><th>الطالب</th><th>ولي الأمر</th><th>واتساب</th><th>إجراءات</th></tr></thead><tbody id="classStudentsRows"></tbody></table></div>
 </div>
 </div>
@@ -111,11 +117,11 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;bor
 </section>
 <section id="grades">
 <h2>الدرجات والامتحانات</h2><div class="card">
-<div class="gridform"><div><label>الطالب</label><select id="gradeStudent"></select></div><div><label>نوع التقييم</label><select id="gradeType"><option>درجة الشيت</option><option>امتحان شهري</option><option>امتحان أسبوعي</option></select></div><div><label>اسم / شهر الامتحان</label><input id="gradeLabel" placeholder="مثال: امتحان شهر ديسمبر"></div><div><label>الدرجة</label><input id="gradeScore" type="number" min="0" placeholder="الدرجة التي حصل عليها"></div><div><label>من</label><input id="gradeMax" type="number" min="1" value="100"></div></div><button class="primary" onclick="addGrade()">حفظ الدرجة</button></div>
+<div class="gridform"><div><label>الطالب</label><select id="gradeStudent"></select></div><div><label>نوع التقييم</label><select id="gradeType"><option>درجة الشيت</option><option>امتحان شهري</option><option>امتحان أسبوعي</option></select></div><div><label>اسم / شهر الامتحان</label><input id="gradeLabel" placeholder="مثال: امتحان شهر ديسمبر"></div><div><label>الدرجة</label><input id="gradeScore" type="number" min="0" placeholder="الدرجة التي حصل عليها"></div><div><label>من</label><input id="gradeMax" type="number" min="1" value="100"></div></div><button type="button" class="primary" onclick="addGrade()">حفظ الدرجة</button></div>
 <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>الطالب</th><th>التقييم</th><th>الاسم</th><th>الدرجة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="gradesRows"></tbody></table></div>
 </section>
 <section id="payments">
-<h2>المدفوعات</h2><div class="card"><div class="gridform"><div><label>الطالب</label><select id="payStudent"></select></div><div><label>المبلغ المدفوع (جنيه)</label><input id="payAmount" type="number" min="0" placeholder="المبلغ"></div><div><label>البيان</label><input id="payNote" placeholder="اشتراك شهر..."></div><div><label>إجمالي المطلوب (اختياري)</label><input id="payDue" type="number" min="0" placeholder="إجمالي الاشتراك"></div></div><button class="primary" onclick="addPayment()">تسجيل الدفعة</button></div>
+<h2>المدفوعات</h2><div class="card"><div class="gridform"><div><label>الطالب</label><select id="payStudent"></select></div><div><label>المبلغ المدفوع (جنيه)</label><input id="payAmount" type="number" min="0" placeholder="المبلغ"></div><div><label>البيان</label><input id="payNote" placeholder="اشتراك شهر..."></div><div><label>إجمالي المطلوب (اختياري)</label><input id="payDue" type="number" min="0" placeholder="إجمالي الاشتراك"></div></div><button type="button" class="primary" onclick="addPayment()">تسجيل الدفعة</button></div>
 <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>الطالب</th><th>المدفوع</th><th>المطلوب</th><th>المتبقي</th><th>البيان</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="paymentsRows"></tbody></table></div>
 </section>
 <section id="reports"><h2>تقارير ومراسلة ولي الأمر</h2><div class="card"><label>اختر الطالب</label><select id="reportStudent" onchange="renderReport()"></select><div id="reportContent" class="muted">اختر طالبًا لعرض ملخصه.</div></div></section>
@@ -183,12 +189,12 @@ function classById(g, cid) {
 }
 function refresh() { fillGroupSelect(); renderStudents(); renderGroups(); renderGroupDetail(); renderAttendance(); renderGrades(); renderPayments(); fillSelects(); renderStats(); renderReport(); }
 document.querySelectorAll('nav button').forEach(function(b) {
-  b.onclick = function() {
+  b.addEventListener('click', function() {
     document.querySelectorAll('nav button').forEach(function(x){ x.classList.remove('active'); });
     document.querySelectorAll('section').forEach(function(x){ x.classList.remove('active'); });
     b.classList.add('active');
     el(b.dataset.tab).classList.add('active');
-  };
+  });
 });
 function goToTab(tab) {
   document.querySelectorAll('nav button').forEach(function(x){ x.classList.remove('active'); });
@@ -281,7 +287,7 @@ function renderGroups() {
     if (g.time) html += 'الموعد: '+esc(g.time)+'<br>';
     if (g.place) html += 'المكان: '+esc(g.place);
     html += '</div>';
-    html += '<div class="actions"><button class="primary small" onclick="openGroup(\''+g.id+'\')">فتح الصفوف</button><button class="small" onclick="showGroupForm(\''+g.id+'\')">تعديل</button><button class="small danger" onclick="delGroup(\''+g.id+'\')">حذف</button></div>';
+    html += '<div class="actions"><button type="button" class="primary small" onclick="openGroup(\''+g.id+'\')">فتح الصفوف</button><button type="button" class="small" onclick="showGroupForm(\''+g.id+'\')">تعديل</button><button type="button" class="small danger" onclick="delGroup(\''+g.id+'\')">حذف</button></div>';
     html += '</div>';
   }
   if (!html) html = '<div class="empty">لا توجد مجموعات. اضغط + إضافة مجموعة</div>';
@@ -301,4 +307,301 @@ function renderGroupDetail() {
   } else {
     var html = '';
     for (var i=0;i<g.classes.length;i++) {
-      v
+      var c = g.classes[i];
+      var count = 0;
+      for (var s=0;s<db.students.length;s++) { if (db.students[s].group === g.name && db.students[s].subgroup === c.name) count++; }
+      var active = (String(currentClassId) === String(c.id)) ? ' groupActive' : '';
+      html += '<div class="classCard'+active+'">';
+      html += '<h3>'+esc(c.name)+'</h3>';
+      html += '<div class="groupMeta">عدد الطلاب: <b style="color:var(--gold2)">'+count+'</b>';
+      if (c.time) html += ' | الموعد: '+esc(c.time);
+      if (c.note) html += ' | '+esc(c.note);
+      html += '</div>';
+      html += '<div class="actions"><button type="button" class="primary small" onclick="openClassStudents(\''+c.id+'\')">عرض الطلاب</button><button type="button" class="small" onclick="addStudentToClass(\''+c.id+'\')">+ إضافة طالب</button><button type="button" class="small" onclick="showClassForm(\''+c.id+'\')">تعديل الصف</button><button type="button" class="small danger" onclick="delClass(\''+c.id+'\')">حذف الصف</button></div>';
+      html += '</div>';
+    }
+    el('classesList').innerHTML = html;
+  }
+  renderClassStudents();
+}
+function showClassForm(classId) {
+  if (!currentGroupId) { alert('افتح مجموعة الأول'); return; }
+  var c = null;
+  if (classId) c = classById(groupById(currentGroupId), classId);
+  el('classForm').style.display = 'block';
+  el('editClassId').value = c ? c.id : '';
+  el('clName').value = c ? c.name : '';
+  el('clTime').value = c ? (c.time || '') : '';
+  el('clNote').value = c ? (c.note || '') : '';
+}
+function hideClassForm() { el('classForm').style.display = 'none'; }
+function saveClass() {
+  var g = groupById(currentGroupId);
+  if (!g) return;
+  var name = el('clName').value.trim();
+  if (!name) { alert('اختر اسم الصف'); return; }
+  var id = el('editClassId').value;
+  var oldName = '';
+  if (id) { var oc = classById(g, id); if (oc) oldName = oc.name; }
+  if (id) {
+    for (var i=0;i<g.classes.length;i++) {
+      if (String(g.classes[i].id) === String(id)) {
+        g.classes[i].name = name;
+        g.classes[i].time = el('clTime').value.trim();
+        g.classes[i].note = el('clNote').value.trim();
+      }
+    }
+    if (oldName && oldName !== name) {
+      for (var s=0;s<db.students.length;s++) { if (db.students[s].group === g.name && db.students[s].subgroup === oldName) db.students[s].subgroup = name; }
+    }
+  } else {
+    var exists = false;
+    for (var j=0;j<g.classes.length;j++) { if (g.classes[j].name === name) exists = true; }
+    if (exists) { alert('الصف ده موجود بالفعل في المجموعة دي'); return; }
+    g.classes.push({id:String(Date.now()), name:name, time:el('clTime').value.trim(), note:el('clNote').value.trim()});
+  }
+  hideClassForm();
+  save();
+}
+function delClass(cid) {
+  var g = groupById(currentGroupId);
+  var c = classById(g, cid);
+  if (!c) return;
+  var count = 0;
+  for (var i=0;i<db.students.length;i++) { if (db.students[i].group === g.name && db.students[i].subgroup === c.name) count++; }
+  if (!confirm('حذف صف '+c.name+'؟ فيه '+count+' طالب. الطلاب مش هيتمسحوا.')) return;
+  var arr = [];
+  for (var j=0;j<g.classes.length;j++) { if (String(g.classes[j].id) !== String(cid)) arr.push(g.classes[j]); }
+  g.classes = arr;
+  if (String(currentClassId) === String(cid)) currentClassId = null;
+  save();
+}
+function openClassStudents(cid) { currentClassId = cid; renderGroupDetail(); el('classStudentsBox').scrollIntoView({behavior:'smooth'}); }
+function closeClassStudents() { currentClassId = null; renderGroupDetail(); }
+function renderClassStudents() {
+  if (!currentGroupId || !currentClassId) { el('classStudentsBox').style.display = 'none'; return; }
+  var g = groupById(currentGroupId);
+  var c = classById(g, currentClassId);
+  if (!c) { el('classStudentsBox').style.display = 'none'; return; }
+  el('classStudentsBox').style.display = 'block';
+  el('classStudentsTitle').textContent = 'طلاب: ' + g.name + ' > ' + c.name;
+  el('groupBreadcrumb').innerHTML = 'المجموعات &gt; <b>' + esc(g.name) + '</b> &gt; <b>' + esc(c.name) + '</b>';
+  var html = '';
+  for (var i=0;i<db.students.length;i++) {
+    var s = db.students[i];
+    if (s.group === g.name && s.subgroup === c.name) {
+      html += '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.parent)+'</td><td>'+esc(s.phone)+'</td><td><div class="actions"><button type="button" class="small" onclick="editStudent(\''+s.id+'\')">تعديل</button><button type="button" class="small danger" onclick="delStudent(\''+s.id+'\')">حذف</button></div></td></tr>';
+    }
+  }
+  if (!html) html = '<tr><td colspan="4" class="empty">لا يوجد طلاب في الصف ده بعد. اضغط + إضافة طالب</td></tr>';
+  el('classStudentsRows').innerHTML = html;
+}
+function addStudentToClass(cid) {
+  var g = groupById(currentGroupId);
+  var c = classById(g, cid);
+  currentClassId = cid;
+  goToTab('students');
+  showStudentForm('');
+  el('stGroup').value = g.name;
+  fillSubgroupSelect();
+  el('stSubgroup').value = c.name;
+  el('stClass').value = c.name;
+  el('students').scrollIntoView({behavior:'smooth'});
+}
+function addStudentToCurrentClass() { if (currentClassId) addStudentToClass(currentClassId); }
+function showStudentForm(studentId) {
+  goToTab('students');
+  var s = null;
+  if (studentId) s = student(studentId);
+  el('studentForm').style.display = 'block';
+  el('editId').value = s ? s.id : '';
+  el('stName').value = s ? s.name : '';
+  el('stClass').value = s ? s.cls : '';
+  el('stParent').value = s ? s.parent : '';
+  el('stPhone').value = s ? s.phone : '';
+  fillGroupSelect();
+  if (s && s.group) {
+    el('stGroup').value = s.group;
+    fillSubgroupSelect();
+    el('stSubgroup').value = s.subgroup || '';
+  } else if (currentGroupId) {
+    var g = groupById(currentGroupId);
+    el('stGroup').value = g.name;
+    fillSubgroupSelect();
+    if (currentClassId) {
+      var c = classById(g, currentClassId);
+      el('stSubgroup').value = c.name;
+      el('stClass').value = c.name;
+    }
+  }
+}
+function editStudent(id) { showStudentForm(id); }
+function hideStudentForm() { el('studentForm').style.display = 'none'; }
+function saveStudent() {
+  var name = el('stName').value.trim();
+  if (!name) { alert('اكتب اسم الطالب أولاً'); return; }
+  if (!el('stGroup').value) { alert('اختر المجموعة'); return; }
+  if (!el('stSubgroup').value) { alert('اختر الصف داخل المجموعة'); return; }
+  var id = el('editId').value;
+  var data = {id: id || String(Date.now()), name:name, cls:el('stClass').value.trim() || el('stSubgroup').value, parent:el('stParent').value.trim(), phone:el('stPhone').value.replace(/\D/g,''), group:el('stGroup').value.trim(), subgroup:el('stSubgroup').value.trim()};
+  if (id) {
+    for (var i=0;i<db.students.length;i++) { if (String(db.students[i].id) === String(id)) db.students[i] = data; }
+  } else {
+    db.students.push(data);
+  }
+  hideStudentForm();
+  save();
+}
+function renderStudents() {
+  var q = (el('studentSearch').value || '').toLowerCase();
+  var html = '';
+  for (var i=0;i<db.students.length;i++) {
+    var s = db.students[i];
+    var txt = (s.name + ' ' + s.group + ' ' + (s.subgroup || '') + ' ' + s.cls).toLowerCase();
+    if (txt.indexOf(q) === -1) continue;
+    html += '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.group)+'</td><td>'+esc(s.subgroup || s.cls)+'</td><td>'+esc(s.parent)+'</td><td>'+esc(s.phone)+'</td><td><div class="actions"><button type="button" class="small" onclick="editStudent(\''+s.id+'\')">تعديل</button><button type="button" class="small danger" onclick="delStudent(\''+s.id+'\')">حذف</button></div></td></tr>';
+  }
+  if (!html) html = '<tr><td colspan="6" class="empty">لا يوجد طلاب بعد.</td></tr>';
+  el('studentsRows').innerHTML = html;
+}
+function delStudent(id) {
+  if (!confirm('حذف الطالب وكل سجلاته؟')) return;
+  var arr = [];
+  for (var i=0;i<db.students.length;i++) { if (String(db.students[i].id) !== String(id)) arr.push(db.students[i]); }
+  db.students = arr;
+  var garr = [];
+  for (var j=0;j<db.grades.length;j++) { if (String(db.grades[j].sid) !== String(id)) garr.push(db.grades[j]); }
+  db.grades = garr;
+  var parr = [];
+  for (var k=0;k<db.payments.length;k++) { if (String(db.payments[k].sid) !== String(id)) parr.push(db.payments[k]); }
+  db.payments = parr;
+  var keys = Object.keys(db.attendance);
+  for (var m=0;m<keys.length;m++) { delete db.attendance[keys[m]][id]; }
+  save();
+}
+function renderAttendance() {
+  var date = el('attDate').value || today();
+  var day = db.attendance[date] || {};
+  var html = '';
+  for (var i=0;i<db.students.length;i++) {
+    var s = db.students[i];
+    html += '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.group)+'</td><td>'+esc(s.subgroup || s.cls)+'</td><td>'+(day[s.id] || 'غير مسجل')+'</td><td><div class="actions"><button type="button" class="small" onclick="mark(\''+s.id+'\',\'حاضر\')">حاضر</button><button type="button" class="small danger" onclick="mark(\''+s.id+'\',\'غائب\')">غائب</button></div></td></tr>';
+  }
+  if (!html) html = '<tr><td colspan="5" class="empty">أضف الطلاب أولاً.</td></tr>';
+  el('attendanceRows').innerHTML = html;
+}
+function mark(id, status) {
+  var d = el('attDate').value || today();
+  if (!db.attendance[d]) db.attendance[d] = {};
+  db.attendance[d][id] = status;
+  save();
+}
+el('attDate').onchange = renderAttendance;
+function fillSelects() {
+  var ids = ['gradeStudent','payStudent','reportStudent'];
+  for (var k=0;k<ids.length;k++) {
+    var id = ids[k];
+    var oldVal = el(id).value;
+    var html = '';
+    for (var i=0;i<db.students.length;i++) {
+      var s = db.students[i];
+      html += '<option value="'+s.id+'">'+esc(s.name)+' - '+esc(s.group)+' / '+esc(s.subgroup || '')+'</option>';
+    }
+    el(id).innerHTML = html;
+    if (student(oldVal)) el(id).value = oldVal;
+  }
+}
+function addGrade() {
+  var sid = el('gradeStudent').value;
+  var score = Number(el('gradeScore').value);
+  var max = Number(el('gradeMax').value);
+  if (!sid || !el('gradeScore').value || max <= 0 || score < 0 || score > max) { alert('راجع الطالب والدرجة والدرجة النهائية'); return; }
+  db.grades.unshift({id:Date.now(), sid:sid, type:el('gradeType').value, label:el('gradeLabel').value, score:score, max:max, date:today()});
+  el('gradeScore').value = '';
+  el('gradeLabel').value = '';
+  save();
+}
+function renderGrades() {
+  var html = '';
+  for (var i=0;i<db.grades.length;i++) {
+    var g = db.grades[i];
+    var st = student(g.sid);
+    var nm = st ? st.name : 'طالب محذوف';
+    html += '<tr><td>'+esc(nm)+'</td><td>'+esc(g.type)+'</td><td>'+esc(g.label)+'</td><td>'+g.score+' / '+g.max+'</td><td>'+g.date+'</td><td><button type="button" class="small danger" onclick="delRecord(\'grades\','+g.id+')">حذف</button></td></tr>';
+  }
+  if (!html) html = '<tr><td colspan="6" class="empty">لا توجد درجات مسجلة.</td></tr>';
+  el('gradesRows').innerHTML = html;
+}
+function addPayment() {
+  var sid = el('payStudent').value;
+  var amount = Number(el('payAmount').value);
+  if (!sid || !el('payAmount').value || amount <= 0) { alert('اختر الطالب واكتب مبلغاً صحيحاً'); return; }
+  db.payments.unshift({id:Date.now(), sid:sid, amount:amount, due:Number(el('payDue').value) || 0, note:el('payNote').value, date:today()});
+  el('payAmount').value = '';
+  el('payNote').value = '';
+  el('payDue').value = '';
+  save();
+}
+function renderPayments() {
+  var html = '';
+  for (var i=0;i<db.payments.length;i++) {
+    var p = db.payments[i];
+    var st = student(p.sid);
+    var nm = st ? st.name : 'طالب محذوف';
+    var left = p.due ? Math.max(0, p.due - p.amount) + ' ج' : '—';
+    html += '<tr><td>'+esc(nm)+'</td><td>'+p.amount+' ج</td><td>'+(p.due || '—')+'</td><td>'+left+'</td><td>'+esc(p.note)+'</td><td>'+p.date+'</td><td><button type="button" class="small danger" onclick="delRecord(\'payments\','+p.id+')">حذف</button></td></tr>';
+  }
+  if (!html) html = '<tr><td colspan="7" class="empty">لا توجد مدفوعات.</td></tr>';
+  el('paymentsRows').innerHTML = html;
+}
+function delRecord(type, id) {
+  if (!confirm('تأكيد الحذف؟')) return;
+  var arr = [];
+  for (var i=0;i<db[type].length;i++) { if (String(db[type][i].id) !== String(id)) arr.push(db[type][i]); }
+  db[type] = arr;
+  save();
+}
+function renderStats() {
+  var day = db.attendance[today()] || {};
+  var pres = 0, abs = 0;
+  var keys = Object.keys(day);
+  for (var i=0;i<keys.length;i++) { if (day[keys[i]] === 'حاضر') pres++; if (day[keys[i]] === 'غائب') abs++; }
+  var total = 0;
+  for (var j=0;j<db.payments.length;j++) { total += db.payments[j].amount; }
+  el('sStudents').textContent = db.students.length;
+  el('sGroups').textContent = db.groups.length;
+  el('sPresent').textContent = pres;
+  el('sAbsent').textContent = abs;
+  el('sPaid').textContent = total + ' ج';
+}
+function renderReport() {
+  var s = student(el('reportStudent').value);
+  if (!s) { el('reportContent').innerHTML = 'اختر طالبًا لعرض ملخصه.'; return; }
+  var grades = [];
+  for (var i=0;i<db.grades.length;i++) { if (String(db.grades[i].sid) === String(s.id)) grades.push(db.grades[i]); }
+  var paid = 0;
+  for (var j=0;j<db.payments.length;j++) { if (String(db.payments[j].sid) === String(s.id)) paid += db.payments[j].amount; }
+  var abs = 0, pres = 0;
+  var days = Object.keys(db.attendance);
+  for (var k=0;k<days.length;k++) {
+    if (db.attendance[days[k]][s.id] === 'غائب') abs++;
+    if (db.attendance[days[k]][s.id] === 'حاضر') pres++;
+  }
+  var gradesText = '';
+  for (var m=0;m<grades.length;m++) { gradesText += grades[m].type + ' ' + grades[m].label + ': ' + grades[m].score + '/' + grades[m].max + '؛ '; }
+  var msg = 'السلام عليكم، نحيطكم علماً بمتابعة الطالب ' + s.name + '. المجموعة: ' + s.group + ' - الصف: ' + (s.subgroup || '') + '. الحضور: ' + pres + '، الغياب: ' + abs + '، إجمالي المدفوع: ' + paid + ' جنيه. الدرجات: ' + (gradesText || 'لا توجد درجات مسجلة') + '.';
+  var phone = s.phone || '';
+  if (phone.indexOf('0') === 0) phone = '20' + phone.slice(1);
+  var gradesHtml = '';
+  for (var n=0;n<grades.length;n++) { gradesHtml += esc(grades[n].type + ' - ' + grades[n].label + ': ' + grades[n].score + '/' + grades[n].max) + '<br>'; }
+  if (!gradesHtml) gradesHtml = 'لا توجد درجات مسجلة';
+  var waLink = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+  var btnHtml = '';
+  if (!s.phone) { btnHtml = '<p class="muted">اكتب رقم واتساب ولي الأمر في بيانات الطالب عشان الزرار يشتغل.</p>'; }
+  else { btnHtml = '<a href="'+waLink+'" target="_blank" style="display:inline-block;background:#d6b45b;color:#17130a;padding:11px 16px;border-radius:9px;font-weight:bold;text-decoration:none;">مراسلة ولي الأمر عبر واتساب</a>'; }
+  el('reportContent').innerHTML = '<p><b>الطالب:</b> '+esc(s.name)+' | <b>المجموعة:</b> '+esc(s.group)+' | <b>الصف:</b> '+esc(s.subgroup || '')+' | <b>ولي الأمر:</b> '+esc(s.parent)+'</p><p>الحضور: '+pres+' | الغياب: '+abs+' | المدفوع: '+paid+' جنيه</p><p><b>الدرجات:</b> '+gradesHtml+'</p>'+btnHtml;
+}
+refresh();
+</script>
+</body>
+</html>
